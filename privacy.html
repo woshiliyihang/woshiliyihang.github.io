@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>隐私政策与用户协议 · 同传翻译官</title>
+<title>隐私政策与用户协议 · 同传翻译官 / Simultalk</title>
 <style>
   :root { color-scheme: light dark; --fg: #1c1c1e; --muted: #6b6b70; --line: #e3e3e6; --accent: #2f6fed; }
   @media (prefers-color-scheme: dark) { :root { --fg: #f2f2f5; --muted: #a0a0a8; --line: #3a3a40; --accent: #7aa5ff; } }
-  body { margin: 0; font: 16px/1.75 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  body { margin: 0; font: 16px/1.75 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Yu Gothic", "Malgun Gothic", sans-serif;
          color: var(--fg); background: #fff; }
   @media (prefers-color-scheme: dark) { body { background: #141417; } }
   main { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; }
@@ -16,82 +16,238 @@
   h2 { font-size: 19px; margin: 36px 0 12px; padding-top: 20px; border-top: 1px solid var(--line); }
   p { margin: 0 0 14px; }
   p b { color: var(--accent); font-weight: 600; }
-  a { color: var(--accent); }
-  .lang { display: inline-flex; gap: 8px; margin-bottom: 20px; }
+  ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin: 0 0 6px; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  .lang { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
   .lang button { font: inherit; font-size: 14px; padding: 6px 14px; border: 1px solid var(--line);
                  border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; }
   .lang button[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
-  [data-lang="en"] { display: none; }
-  html[lang^="en"] [data-lang="en"] { display: block; }
-  html[lang^="en"] [data-lang="zh"] { display: none; }
+  [data-lang] { display: none; }
+  html[lang="zh-CN"] [data-lang="zh"], html[lang="en"] [data-lang="en"],
+  html[lang="ja"] [data-lang="ja"], html[lang="ko"] [data-lang="ko"] { display: block; }
+  html[lang="zh-CN"] span[data-lang="zh"], html[lang="en"] span[data-lang="en"],
+  html[lang="ja"] span[data-lang="ja"], html[lang="ko"] span[data-lang="ko"] { display: inline; }
 </style>
 </head>
 <body>
 <main>
-  <!-- 下面四段正文由 tools/gen_privacy_html.py 从 :app 的 privacy_sections /
-       agreement_sections 生成（与 App 内政策页同一份文本），不要手改；
-       改文案请改 app/src/main/res/values*/strings.xml 再跑一次该脚本。 -->
+  <!-- 语言按钮、h1、页面抬头（含包名）与本文件 CSS 是手写区；
+       下面成对的 BEGIN/END 注释之间，以及 span data-date 的内容，由
+       tools/gen_privacy_html.py 从 app/src/main/res/values*/strings.xml 覆写，
+       不要手改——改文案请改 strings 再跑脚本（与 App 内政策页同源）。 -->
   <div class="lang">
     <button type="button" data-set="zh-CN" aria-pressed="true">中文</button>
     <button type="button" data-set="en" aria-pressed="false">English</button>
+    <button type="button" data-set="ja" aria-pressed="false">日本語</button>
+    <button type="button" data-set="ko" aria-pressed="false">한국어</button>
   </div>
 
   <h1 data-lang="zh">隐私政策与用户协议</h1>
   <h1 data-lang="en">Privacy Policy and Terms of Use</h1>
+  <h1 data-lang="ja">プライバシーポリシーとユーザー契約</h1>
+  <h1 data-lang="ko">개인정보 처리방침 및 사용자 계약</h1>
   <div class="meta">
-    <span data-lang="zh">同传翻译官（com.tongsheng.trans）· 生效日期：2026 年 10 月 28 日</span>
-    <span data-lang="en">同传翻译官 (com.tongsheng.trans) · Effective 2026-10-28</span>
+    <span data-lang="zh">同传翻译官（com.tongsheng.trans）· <span data-date="zh">生效日期：2026 年 10 月 28 日</span></span>
+    <span data-lang="en">Simultalk (com.tongsheng.trans) · <span data-date="en">Effective 2026-10-28</span></span>
+    <span data-lang="ja">Simultalk（com.tongsheng.trans）· <span data-date="ja">施行日：2026 年 10 月 28 日</span></span>
+    <span data-lang="ko">Simultalk(com.tongsheng.trans) · <span data-date="ko">시행일: 2026년 10월 28일</span></span>
   </div>
 
+  <!-- BEGIN title:privacy -->
   <h2 data-lang="zh">一、隐私政策</h2>
-  <h2 data-lang="en">1. Privacy Policy</h2>  <div data-lang="zh">
+  <h2 data-lang="en">1. Privacy policy</h2>
+  <h2 data-lang="ja">一、プライバシーポリシー</h2>
+  <h2 data-lang="ko">1. 개인정보 처리방침</h2>
+  <!-- END title:privacy -->
+  <!-- BEGIN body:privacy -->
+  <div data-lang="zh">
     <p><b>【适用范围】</b> 本政策适用于「同传翻译官」应用（包名 com.tongsheng.trans）及其商店页面。</p>
     <p><b>【全部在本地处理】</b> 语音识别、文本翻译与拍照取词翻译全部在手机本地完成：您的录音、您取景拍摄的画面、识别出的文字与译文都不会被上传，无需注册账号，我们也不收集、不存储、不出售任何可识别个人信息。</p>
     <p><b>【麦克风权限】</b> 仅在您点击「开始翻译」或按住说话时用于采集语音以做本地识别，采集到的音频只在内存中即时处理，不做保存、不用于其他目的。您可在系统设置中随时关闭该权限，关闭后仅无法使用语音翻译，不影响其他部分。</p>
     <p><b>【相机权限】</b> 仅用于拍照翻译：取景期间相机才被激活，画面直接交给手机内的文字识别模型。照片不写入您的相册、不落盘、也不上传。关闭该权限仅使拍照翻译不可用。</p>
     <p><b>【通知权限】</b> 用于在翻译运行期间显示前台服务通知（Android 13 及以上），可随时关闭。</p>
-    <p><b>【联网情况】</b> 本应用没有自己的服务器。它申请 INTERNET 权限，只是为了让界面与运行在同一应用内的翻译引擎（只监听本机回环地址 127.0.0.1）通信；该端口不对外部设备或网络开放。您的语音、照片、识别出的文字与译文都不会被传出，飞行模式下全部功能照常工作。唯一的例外见下一条。</p>
+    <p><b>【后台运行】</b> 翻译进行时应用会保持前台服务并短暂持有唤醒锁，免得系统在半句话中间把识别挂起；同时它会查看本机装了哪些语音合成引擎，用来把译文朗读出来。这两件事都不会把您的任何内容传出手机。</p>
+    <p><b>【联网情况】</b> 本应用没有自己的服务器。首次使用时，模型文件经 Google Play 一次性下载——下载内容仅为模型文件本身，不含您的任何数据，完成后不再需要为模型联网。应用申请 INTERNET 权限，只是为了让界面与运行在同一应用内的翻译引擎（只监听本机回环地址 127.0.0.1）通信；该端口不对外部设备或网络开放，该引擎还要求一把每次启动随机生成、只存在于本应用内存中的访问密钥，同一手机上的其他应用无法调用它。您的语音、照片、识别出的文字与译文都不会被传出，模型就位后飞行模式下全部功能照常工作。唯一的例外见下一条。</p>
     <p><b>【拍照文字识别组件】</b> 本应用内置的文字识别库（Google ML Kit 端侧版本）在手机内部读取照片，不会把照片交给我们或任何人。与其他基础库一样，它可能向发布者上报匿名技术诊断信息——设备型号、系统与应用版本、模型版本、错误码与耗时——用于崩溃定位与日常维护。这些上报不含照片、不含识别出的文字、不含语音，也不含译文；手机离线时不会发生。</p>
-    <p><b>【本地存储】</b> 应用会在本机私有目录保存内置的语音识别、翻译与文字识别模型文件，以及您的语言方向、播报与增益、拍照翻译目标语言等偏好设置；这些数据仅存在于本设备，不上传云端。卸载或清除应用数据即彻底删除。</p>
-    <p><b>【第三方 SDK】</b> 本应用不集成任何第三方统计、广告或跟踪 SDK；语音、翻译与文字识别模型都随应用打包并在本机运行（详见「开源许可」）。</p>
+    <p><b>【本地存储】</b> 应用会在本机私有目录保存语音识别、翻译与文字识别的模型文件（经 Google Play 下载或随应用打包），以及您的语言方向、播报与增益、拍照时选定的识别语种等偏好设置；这些数据仅存在于本设备，不上传云端。卸载或清除应用数据即彻底删除。</p>
+    <p><b>【第三方 SDK】</b> 本应用不集成任何第三方统计、广告或跟踪 SDK；语音、翻译与文字识别模型全部在本机运行（随应用打包，或经 Google Play 资产下载按需分发——后者仅向 Google 报告设备型号、应用版本等匿名分发元数据用于下载本身，不含您的任何内容；详见「开源许可」）。</p>
     <p><b>【未成年人】</b> 本应用不面向儿童，也不会故意收集未成年人的个人信息。</p>
     <p><b>【您的选择】</b> 您可随时收回本应用对您数据的访问：撤销麦克风或相机权限，或清除应用数据。由于不设账号、不保留您的内容副本，我们这边没有可删除的数据；如仍有疑问，请联系下方邮箱。</p>
     <p><b>【政策更新】</b> 如功能变更影响本政策，我们会在应用内更新文本、重新发布网页版，并再次征得您的同意。</p>
-    <p><b>【联系方式】</b>邮箱：<a href="mailto:mhhyoucom188@gmail.com">mhhyoucom188@gmail.com</a>。</p>
-  </div>  <div data-lang="en">
-    <p><b>[Scope]</b> This policy applies to the 同传翻译官 application (package name com.tongsheng.trans) and its store listing.</p>
+    <p><b>【联系方式】</b> 邮箱：<a href="mailto:mhhyoucom188@gmail.com">mhhyoucom188@gmail.com</a>。本政策全文发布于 <a href="https://woshiliyihang.github.io/privacy.html">https://woshiliyihang.github.io/privacy.html</a>。</p>
+  </div>
+  <div data-lang="en">
+    <p><b>[Scope]</b> This policy applies to the Simultalk application (package name com.tongsheng.trans) and its store listing.</p>
     <p><b>[Everything stays on your phone]</b> Speech recognition, text translation and photo text translation all run locally on your phone. Your voice, the pictures you frame, the text they contain and the translations are never uploaded; no account is required, and we do not collect, store, or sell any personally identifiable information.</p>
-    <p><b>[Microphone permission]</b> Used only to capture speech for local recognition when you tap "Start translating" or hold to talk. Captured audio is processed in memory immediately — it is never saved or used for any other purpose. You can revoke this permission in system settings at any time; doing so only disables speech translation and affects nothing else.</p>
+    <p><b>[Microphone permission]</b> Used only to capture speech for local recognition when you tap &quot;Start translating&quot; or hold to talk. Captured audio is processed in memory immediately — it is never saved or used for any other purpose. You can revoke this permission in system settings at any time; doing so only disables speech translation and affects nothing else.</p>
     <p><b>[Camera permission]</b> Used only for photo translation: the camera is active while you frame a sign, menu, or document, and the picture is handed straight to the text-recognition model running on your device. Photos are not saved to your gallery, are not written to disk, and are never uploaded. Revoking this permission only disables photo translation.</p>
     <p><b>[Notification permission]</b> Used to show the foreground-service notification while translation runs (Android 13 and above). Can be turned off at any time.</p>
-    <p><b>[Network use]</b> This app has no server of its own. It asks for the INTERNET permission only so that its screens can talk to the translation engine running inside the same app on the loopback address 127.0.0.1, which listens on that address alone and cannot be reached from other devices or networks. Your voice, your photos, the recognized text and the translations are never transmitted, and every feature keeps working in airplane mode. The one exception is the component described in the next item.</p>
+    <p><b>[Background running]</b> While translation runs the app keeps itself in the foreground and holds a wake lock so the system does not suspend recognition in the middle of a sentence, and it checks which speech-synthesis voices are installed so translations can be read aloud. Neither of these sends anything from your phone.</p>
+    <p><b>[Network use]</b> This app has no server of its own. On first use the model files are fetched once through Google Play — the download is model data only and carries none of your content; afterwards no network access is needed for the models. The app asks for the INTERNET permission only so that its screens can talk to the translation engine running inside the same app on the loopback address 127.0.0.1, which listens on that address alone and cannot be reached from other devices or networks. That engine also demands an access key which the app generates at random each time it starts and keeps only in memory, so no other app on the same phone can call it. Your voice, your photos, the recognized text and the translations are never transmitted, and once the models are in place every feature keeps working in airplane mode. The one exception is the component described in the next item.</p>
     <p><b>[Photo text recognition component]</b> The text-recognition library bundled in this app (Google ML Kit, on-device build) reads the picture inside the phone and never hands it to us or to anyone else. Like any library, it can report anonymous technical diagnostics to its publisher — device model, Android and app version, model version, error codes and timings — for crash reporting and maintenance. Those reports contain no photo, no recognized text, no audio and no translation, and nothing is sent while the phone is offline.</p>
-    <p><b>[Local storage]</b> The app stores the built-in speech, translation, and text-recognition model files, plus your preferences such as language direction, playback, gain, and the target language for photo translation, in its private directory on this device. This data exists only on the device and is never uploaded. Uninstalling the app or clearing its data deletes it completely.</p>
-    <p><b>[Third-party SDKs]</b> This app integrates no third-party analytics, advertising, or tracking SDKs. The speech, translation, and text-recognition models are packaged inside the app itself and run locally (see Open-source licenses).</p>
+    <p><b>[Local storage]</b> The app stores the speech, translation, and text-recognition model files (downloaded via Google Play or bundled inside the app package), plus your preferences such as language direction, playback, gain, and the text language you select for photo translation, in its private directory on this device. This data exists only on the device and is never uploaded. Uninstalling the app or clearing its data deletes it completely.</p>
+    <p><b>[Third-party SDKs]</b> This app integrates no third-party analytics, advertising, or tracking SDKs. The speech, translation, and text-recognition models all run locally on your phone — bundled in the app package or delivered on demand through Google Play asset delivery (which reports only anonymous distribution metadata such as device model and app version to Google for the download itself, never your content; see Open-source licenses).</p>
     <p><b>[Minors]</b> This app is not intended for children, and it does not knowingly collect personal information from minors.</p>
     <p><b>[Your choices]</b> You can cut off access to your data at any time: revoke the microphone or camera permission, or clear the app data. Because there is no account and we hold no copy of your content, there is nothing of yours on our side to delete; if you still have a question, write to the contact address below.</p>
     <p><b>[Policy updates]</b> If a feature change affects this policy, we update the text inside the app, republish the web version, and ask for your consent again.</p>
-    <p><b>[Contact]</b> Email: <a href="mailto:mhhyoucom188@gmail.com">mhhyoucom188@gmail.com</a>.</p>
+    <p><b>[Contact]</b> Email: <a href="mailto:mhhyoucom188@gmail.com">mhhyoucom188@gmail.com</a>. The full text of this policy is published at <a href="https://woshiliyihang.github.io/privacy.html">https://woshiliyihang.github.io/privacy.html</a>.</p>
   </div>
+  <div data-lang="ja">
+    <p><b>【適用範囲】</b> 本ポリシーは「Simultalk」アプリ（パッケージ名 com.tongsheng.trans）およびそのストア掲載ページに適用されます。</p>
+    <p><b>【端末内で完結】</b> 音声認識・テキスト翻訳・写真の文字翻訳はすべて端末内で完了します。録音音、ファインダーに収めた画像、認識された文字、訳文をアップロードすることはなく、アカウント登録も不要で、個人を識別できる情報を収集・保存・販売しません。</p>
+    <p><b>【マイク権限】</b> 「翻訳を開始」をタップした際や、長押しして発話した際に音声認識用の音を収録するためだけに使用します。収録した音声はメモリ上で即時処理するだけで、保存や他の目的への使用はしません。システム設定でいつでも無効化できます。無効化しても音声翻訳が使えなくなるだけです。</p>
+    <p><b>【カメラ権限】</b> 写真翻訳でのみ使用します。画面を構えている間だけカメラが作動し、撮影した画像は端末内の文字認識モデルに直接渡されます。画像はアルバムに保存せず、ディスクに書き込まず、アップロードもしません。権限を無効化しても写真翻訳が使えなくなるだけです。</p>
+    <p><b>【通知権限】</b> 翻訳の実行中にフォアグラウンドサービスの通知を表示するために使用します（Android 13 以降）。いつでも無効化できます。</p>
+    <p><b>【バックグラウンド動作】</b> 翻訳中はフォアグラウンドサービスを保ち、短いウェイクロックを持つことで、文の途中でシステムが認識を停止しないようにします。また、訳文を読み上げるために端末にインストールされた音声合成エンジンを参照します。いずれも内容を端末外に送信するものではありません。</p>
+    <p><b>【通信について】</b> 本アプリは独自のサーバーを持ちません。初回利用時にモデルファイルを Google Play から一度だけダウンロードします。ダウンロードの中身はモデルデータのみで、あなたのデータは含まれません。完了後はモデルのための通信は不要です。INTERNET 権限を要求するのは、同じアプリ内で動作する翻訳エンジン（127.0.0.1 のみを待ち受ける）と画面が通信するためだけであり、他の端末やネットワークからアクセスできるポートではありません。さらにこのエンジンは、アプリが起動するたびにランダムに生成されメモリ内にのみ保持されるアクセスキーを要求するため、同じ端末内の他のアプリが呼び出すことはできません。音声、写真、読み取ったテキスト、訳文が送信されることはなく、モデルの準備が完了すれば機内モードでもすべての機能がそのまま動きます。唯一の例外は次の項に記載しています。</p>
+    <p><b>【撮影文字認識コンポーネント】</b> 本アプリに同梱された文字認識ライブラリ（Google ML Kit のオンデバイス版）は写真を端末内で読み取り、写真を外部へ渡すことはありません。他のライブラリと同様、クラッシュ調査と維持管理のため、匿名の技術情報（端末モデル、OS とアプリのバージョン、モデルのバージョン、エラーコード、処理時間）を発行者へ報告する場合があります。この報告に写真・読み取ったテキスト・音声・訳文は含まれず、端末がオフラインのときは送信されません。</p>
+    <p><b>【端末内保存】</b> アプリは音声認識・翻訳・文字認識のモデルファイル（Google Play からダウンロード、またはアプリに同梱）と、言語方向・読み上げ・ゲイン・写真で選んだ認識対象言語などの設定を、本機のプライベート領域に保存します。これらのデータは端末内にのみ存在し、クラウドへ送信しません。アンインストールまたはデータ消去で完全に削除されます。</p>
+    <p><b>【サードパーティ SDK】</b> 統計・広告・追跡などのサードパーティ SDK は一切統合していません。音声・翻訳・文字認識のモデルはいずれも端末内で動作します（アプリに同梱、または Google Play のアセット配信でオンデマンド配布。後者はダウンロード処理のために端末モデル・アプリバージョンなどの匿名の配信メタデータのみを Google に送信し、あなたのコンテンツは含みません。「オープンソースライセンス」参照）。</p>
+    <p><b>【未成年者】</b> 本アプリは子供を対象としておらず、未成年者の個人情報を意図的に収集することはありません。</p>
+    <p><b>【お客様の選択】</b> マイクまたはカメラの権限を取り消す、アプリデータを消去する、でいつでもアプリからのデータアクセスを止められます。アカウントを持たずコンテンツの写しも保管していないため、こちら側に削除すべきデータはありません。ご不明点があれば下記の連絡先メールアドレスへご連絡ください。</p>
+    <p><b>【ポリシー更新】</b> 機能変更が本ポリシーに影響する場合、アプリ内で文言を更新し、Web 版を再公開し、再度同意を求めます。</p>
+    <p><b>【お問い合わせ】</b> メールアドレス：<a href="mailto:mhhyoucom188@gmail.com">mhhyoucom188@gmail.com</a>。本ポリシーの全文は <a href="https://woshiliyihang.github.io/privacy.html">https://woshiliyihang.github.io/privacy.html</a> に公開しています。</p>
+  </div>
+  <div data-lang="ko">
+    <p><b>【적용 범위】</b> 본 방침은 「Simultalk」 앱(패키지 이름 com.tongsheng.trans)과 해당 스토어 목록에 적용됩니다.</p>
+    <p><b>【기기 내부 처리】</b> 음성 인식·텍스트 번역·사진 문자 번역이 모두 기기 내부에서 완료됩니다. 음성 녹음, 촬영한 이미지, 인식된 문자, 번역문을 업로드하지 않으며, 계정 등록도 요구하지 않고 개인 식별 정보를 수집·저장·판매하지 않습니다.</p>
+    <p><b>【마이크 권한】</b> 「번역 시작」을 누르거나 길게 눌러 발화할 때 음성 인식용 음성을 수집하는 데만 사용합니다. 수집한 오디오는 메모리에서만 즉시 처리하며 저장하거나 다른 용도로 쓰지 않습니다. 시스템 설정에서 언제든 해제할 수 있으며, 해제하면 음성 번역만 사용할 수 없습니다.</p>
+    <p><b>【카메라 권한】</b> 사진 번역에서만 사용합니다. 화면을 담는 동안에만 카메라가 작동하고, 촬영한 이미지는 기기 내부의 문자 인식 모델에 바로 전달됩니다. 사진은 갤러리에 저장하지 않고 디스크에 기록하지 않으며 업로드하지도 않습니다. 권한을 해제하면 사진 번역만 사용할 수 없습니다.</p>
+    <p><b>【알림 권한】</b> 번역 실행 중 포그라운드 서비스 알림 표시에 사용합니다(Android 13 이상). 언제든 해제할 수 있습니다.</p>
+    <p><b>【백그라운드 동작】</b> 번역 중에는 포그라운드 서비스를 유지하고 짧은 웨이크락을 사용해 문장 도중에 인식이 멈추지 않게 합니다. 또한 번역문을 낭독하기 위해 기기에 설치된 음성 합성 엔진을 조회합니다. 어느 것도 기기 밖으로 내용을 보내지 않습니다.</p>
+    <p><b>【네트워크 사용】</b> 본 앱은 자체 서버가 없습니다. 첫 사용 시 모델 파일을 Google Play에서 한 번 다운로드합니다. 다운로드 내용은 모델 데이터뿐이며 귀하의 데이터는 전혀 포함되지 않고, 완료 후에는 모델을 위한 통신이 필요 없습니다. INTERNET 권한을 요청하는 이유는 앱 내부에서 실행 중인 번역 엔진(127.0.0.1만 감시)과 화면이 통신하기 위한 것뿐이며, 다른 기기나 네트워크에서 접근할 수 있는 포트가 아닙니다. 또한 이 엔진은 앱이 실행될 때마다 무작위로 생성되어 앱 메모리 안에만 유지되는 접근 키를 요구하므로, 같은 기기의 다른 앱은 이를 호출할 수 없습니다. 음성, 사진, 인식된 문자, 번역문은 전송되지 않으며, 모델이 준비된 후 기내 모드에서도 모든 기능이 그대로 동작합니다. 유일한 예외는 다음 항목에 적었습니다.</p>
+    <p><b>【촬영 문자 인식 구성 요소】</b> 본 앱에 포함된 문자 인식 라이브러리(Google ML Kit 기기 내 버전)는 사진을 기기 안에서 읽으며 사진을 외부로 넘기지 않습니다. 다른 라이브러리와 동일하게 크래시 조사와 유지를 위해 익명의 기술 정보(기기 모델, OS 및 앱 버전, 모델 버전, 오류 코드, 처리 시간)를 게시자에게 보고할 수 있습니다. 해당 보고에는 사진, 인식된 문자, 음성, 번역문이 포함되지 않으며, 기기가 오프라인일 때는 전송되지 않습니다.</p>
+    <p><b>【기기 내 저장】</b> 앱은 음성 인식·번역·문자 인식 모델 파일(Google Play에서 다운로드 또는 앱에 번들)과 언어 방향, 낭독, 게인, 사진에서 선택한 인식 언어 등의 설정을 본 기기의 비공개 영역에 저장합니다. 이 데이터는 기기에만 존재하고 클라우드로 전송하지 않습니다. 앱 삭제 또는 데이터 지우기로 완전히 삭제됩니다.</p>
+    <p><b>【서드파티 SDK】</b> 통계·광고·추적 서드파티 SDK를 일절 통합하지 않습니다. 음성·번역·문자 인식 모델은 모두 기기 내부에서 동작합니다(앱에 번들되거나 Google Play 에셋 배포로 온디맨드 전달. 후자는 다운로드 처리를 위해 기기 모델, 앱 버전 등의 익명 배포 메타데이터만 Google에 전송하며 귀하의 콘텐츠는 포함되지 않습니다. 「오픈소스 라이선스」 참조).</p>
+    <p><b>【미성년자】</b> 본 앱은 아동을 대상으로 하지 않으며, 미성년자의 개인정보를 의도적으로 수집하지 않습니다.</p>
+    <p><b>【이용자 선택】</b> 마이크 또는 카메라 권한을 취소하거나 앱 데이터를 삭제하여 언제든 앱의 데이터 접근을 중단시킬 수 있습니다. 계정을 운영하지 않고 콘텐츠 사본도 보관하지 않으므로 우리 측에는 삭제할 데이터가 없습니다. 문의 사항이 있으면 아래 연락처 메일 주소로 보내 주세요.</p>
+    <p><b>【방침 업데이트】</b> 기능 변경이 본 방침에 영향을 주면 앱 내 문구를 갱신하고 웹 버전을 다시 게시하며 동의를 다시 받습니다.</p>
+    <p><b>【연락처】</b> 이메일: <a href="mailto:mhhyoucom188@gmail.com">mhhyoucom188@gmail.com</a>. 본 방침 전문은 <a href="https://woshiliyihang.github.io/privacy.html">https://woshiliyihang.github.io/privacy.html</a> 에 게시되어 있습니다.</p>
+  </div>
+  <!-- END body:privacy -->
 
+  <!-- BEGIN title:agreement -->
   <h2 data-lang="zh">二、用户协议</h2>
-  <h2 data-lang="en">2. Terms of Use</h2>  <div data-lang="zh">
-    <p><b>【服务说明】</b> 「同传翻译官」提供基于本地模型的实时语音识别与翻译、双向「按住说话」对话翻译，以及拍照取词翻译；以上功能均无需联网即可使用。</p>
+  <h2 data-lang="en">2. Terms of use</h2>
+  <h2 data-lang="ja">二、ユーザー契約</h2>
+  <h2 data-lang="ko">2. 사용자 계약</h2>
+  <!-- END title:agreement -->
+  <!-- BEGIN body:agreement -->
+  <div data-lang="zh">
+    <p><b>【服务说明】</b> 「同传翻译官」提供基于本地模型的实时语音识别与翻译、双向「按住说话」对话翻译，以及拍照取词翻译；模型首次使用需从 Google Play 一次性下载（部分发行形态直接随安装包打包），模型就位后以上功能均无需联网即可使用。拍照取词支持中文、英语、日语、韩语、法语、德语、西班牙语、葡萄牙语、意大利语九种语种，每次快门只读您在拍照页选定的那一种，并按它标注翻译方向。其中英、法、德、西、葡、意六种共用同一条拉丁字母识别通道，选错其中一门仍会读出原文，只是翻译方向会偏；中英、中日这类跨脚本的混排画面只会读出所选的那一半，其余文字请切换语种后重拍。</p>
     <p><b>【使用限制】</b> 您应遵守适用法律，不得将本应用用于任何违法用途，不得借助翻译结果制作或传播违法内容，也不得干扰、破坏或逆向工程本应用及其模型。</p>
     <p><b>【免责说明】</b> 译文与识别文字由机器学习模型自动生成，仅供参考，可能存在错译、漏译、失实或延迟；拍照翻译在画面模糊、倾斜、光线不足或字体花哨时误差更明显。请勿在医疗、法律、金融、安全等对准确性有严格要求的关键场景单独依赖本应用的结果。因使用本应用产生的风险由用户自行承担。</p>
     <p><b>【拍摄内容】</b> 请只拍摄您有权拍摄的内容，不要借拍照翻译侵犯他人的隐私、商业秘密或著作权。画面不离开您的手机，本应用无从知道您拍摄了什么，拍摄对象与结果用途的责任由您承担。</p>
     <p><b>【设备兼容】</b> 本应用仅支持部分 arm64 安卓设备，且识别效果受设备麦克风、摄像头、环境与说话音量影响，不保证在所有场景下均可用。</p>
+    <p><b>【付费与买断】</b> 本应用提供一次性买断商品。买断覆盖购买时该版本已有的功能与语言范围，具体条目在应用内的买断弹窗中逐项列明；后续版本新增的功能、语种或其他收费项目属于独立商品，不包含在此前的买断之内。已解锁的内容在您购买的版本内继续可用。退款遵循 Google Play 的退款政策。</p>
     <p><b>【协议变更】</b> 我们可能在版本更新时调整本协议，继续使用即表示接受更新后的协议。</p>
     <p><b>【知识产权】</b> 本应用及其内置模型、界面设计的权利归相应权利人所有，模型按各自的开源许可证（见「开源许可」）分发。</p>
-  </div>  <div data-lang="en">
-    <p><b>[Service description]</b> 同传翻译官 provides real-time speech recognition and translation, two-way hold-to-talk conversation translation, and photo text translation, all based on models bundled with the app. Every one of these features works without a network connection.</p>
+  </div>
+  <div data-lang="en">
+    <p><b>[Service description]</b> Simultalk provides real-time speech recognition and translation, two-way hold-to-talk conversation translation, and photo text translation, all based on on-device models. The models are fetched once from Google Play on first use (or bundled with the installer in some distributions); once in place, every one of these features works without a network connection. Photo text reading covers nine languages, Chinese, English, Japanese, Korean, French, German, Spanish, Portuguese and Italian, and each shot reads only the one you select on the camera screen. English, French, German, Spanish, Portuguese and Italian share a single Latin-script reader, so picking the wrong one of those six still returns the text and only the translation direction is off; on a page that mixes two scripts, such as a Chinese menu carrying English brand names, only the selected half is read, so change the selection and shoot again for the rest.</p>
     <p><b>[Use restrictions]</b> Comply with applicable law, do not use this app for any unlawful purpose, do not use translation results to create or spread unlawful content, and do not interfere with, damage, or reverse-engineer this app or its models.</p>
     <p><b>[Disclaimer]</b> Translations and recognized text are generated automatically by machine-learning models, are provided for reference only, and may contain mistranslations, omissions, inaccuracies, or delays; in photo translation the error is larger when the picture is blurry, tilted, poorly lit, or set in a decorative typeface. Do not rely on the results of this app alone in critical scenarios with strict accuracy requirements, such as medical, legal, financial, or safety matters. Risk arising from use of this app is borne by the user.</p>
     <p><b>[What you photograph]</b> Photograph only material you are entitled to capture, and do not use photo translation to infringe the privacy of others, trade secrets, or copyright. The picture never leaves your phone, so this app cannot know what you pointed the camera at; responsibility for the subject and for how the result is used rests with you.</p>
     <p><b>[Device compatibility]</b> This app supports only certain arm64 Android devices, and recognition quality is affected by the microphone and camera of your device, the environment, and your speaking volume; availability in all scenarios is not guaranteed.</p>
+    <p><b>[Payment and one-time purchase]</b> The app sells a one-time purchase. It covers the features and the language set that already exist in the version you buy, itemized in the purchase dialog inside the app. Features, languages or other paid items added in later versions are separate products and are not included in a purchase made earlier; what you have unlocked stays available in the version you purchased. Refunds follow the Google Play refund policy.</p>
     <p><b>[Agreement changes]</b> We may adjust this agreement during version updates; continued use constitutes acceptance of the updated agreement.</p>
     <p><b>[Intellectual property]</b> Rights in this app, its built-in models, and its interface design belong to their respective owners; models are distributed under their own open-source licenses (see Open-source licenses).</p>
   </div>
+  <div data-lang="ja">
+    <p><b>【サービス内容】</b> 「Simultalk」は、端末内モデルによるリアルタイム音声認識と翻訳、双方向の「長押し発話」会話翻訳、写真の文字翻訳を提供します。モデルは初回利用時に Google Play から一度だけダウンロードされます（配布形態によりインストールパッケージに同梱）。モデルの準備が完了すれば、いずれの機能もインターネット接続なしで利用できます。写真の文字読み取りは中国語、英語、日本語、韓国語、フランス語、ドイツ語、スペイン語、ポルトガル語、イタリア語の九つの言語に対応し、撮影ごとに撮影画面で選んだ一つの言語だけを読み取ります。ただし英語・フランス語・ドイツ語・スペイン語・ポルトガル語・イタリア語は同じラテン文字認識経路を共有するため、この六つで選び間違えても文字は読み取られ、ずれるのは翻訳方向の指定だけです。中国語と英語など文字体系の違う混在画面では選んだ片側だけ読まれるため、残りは言語を切り替えて撮り直してください。</p>
+    <p><b>【利用制限】</b> 適用される法令を遵守し、本アプリを違法な目的に使用せず、翻訳結果を用いて違法なコンテンツを作成・配布せず、本アプリやそのモデルの妨害・破壊・リバースエンジニアリングを行わないでください。</p>
+    <p><b>【免責事項】</b> 訳文と認識文字は機械学習モデルによる自動生成で、参考情報であり、誤訳・漏れ・不正確・遅延を含む可能性があります。写真翻訳では、画像がぼけている・傾いている・照明が弱い・装飾的な書体である場合に誤差が目立ちます。医療・法務・金融・安全など正確性が厳しく求められる場面で本アプリの結果だけに依存しないでください。本アプリの利用に起因するリスクは利用者ご自身が負担します。</p>
+    <p><b>【撮影対象】</b> 撮影する権利のある被写体のみを撮影し、写真翻訳を利用して他人のプライバシー・営業秘密・著作権を侵害しないでください。画像は端末外に出ないため本アプリは撮影内容を把握しませんが、撮影対象とその結果の利用に関する責任は利用者にあります。</p>
+    <p><b>【対応機種】</b> 本アプリは一部の arm64 Android 端末のみをサポートし、認識品質はマイク・カメラ・環境・発話音量の影響を受けます。すべての状況で利用可能とは限りません。</p>
+    <p><b>【有料購入（買い切り）】</b> 本アプリには買い切り商品があります。買い切りは購入時点のバージョンに既存の機能と言語範囲をカバーし、アプリ内の買い切り画面で項目ごとに明示します。以降のバージョンで追加される機能・言語・その他の課金項目はそれぞれ別の商品であり、以前の買い切りには含まれません。解放済みの内容は購入したバージョン内で引き続き利用できます。返金は Google Play の返金方針に従います。</p>
+    <p><b>【規約変更】</b> バージョン更新時に本規約を変更することがあり、継続利用は変更後の規約への同意とみなします。</p>
+    <p><b>【知的財産権】</b> 本アプリ、同梱モデル、画面デザインの権利は各自の権利者に帰属し、モデルは各自のオープンソースライセンス（「オープンソースライセンス」参照）に基づき配布されます。</p>
+  </div>
+  <div data-lang="ko">
+    <p><b>【서비스 설명】</b> 「Simultalk」은 기기 내부 모델 기반의 실시간 음성 인식·번역, 상호 「길게 눌러 발화」 대화 번역, 사진 문자 번역을 제공합니다. 모델은 첫 사용 시 Google Play에서 한 번 다운로드합니다(유통 형태에 따라 설치 패키지에 포함). 모델이 준비된 후 모든 기능은 네트워크 연결 없이 사용할 수 있습니다. 사진 문자 인식은 중국어, 영어, 일본어, 한국어, 프랑스어, 독일어, 스페인어, 포르투갈어, 이탈리아어 아홉 개 언어를 지원하며, 한 번 촬영할 때 촬영 화면에서 고른 하나의 언어만 읽고 그 언어를 기준으로 번역 방향을 정합니다. 다만 영어·프랑스어·독일어·스페인어·포르투갈어·이탈리아어는 같은 라틴 문자 인식 경로를 공유하므로, 그중 다른 언어를 골라도 글자는 그대로 읽히고 번역 방향만 어긋납니다. 중국어와 영어처럼 문자 체계가 다른 화면에서는 고른 쪽만 읽히므로 나머지는 언어를 바꿔 다시 촬영해야 합니다.</p>
+    <p><b>【이용 제한】</b> 적용 법률을 준수하고, 본 앱을 불법적인 목적에 사용하거나 번역 결과로 불법 콘텐츠를 제작·유포하지 말고, 본 앱과 모델을 방해·파괴하거나 리버스 엔지니어링하지 마세요.</p>
+    <p><b>【면책 조항】</b> 번역문과 인식 문자는 기계 학습 모델이 자동 생성한 참조 정보로, 오역·누락·부정확·지연이 있을 수 있습니다. 사진 번역은 화면이 흐리거나 기울어지거나 빛이 부족하거나 장식적 글꼴인 경우 오차가 더 큽니다. 의료·법률·금융·안전 등 정확성이 엄격히 요구되는 상황에서 본 앱의 결과에만 의존하지 마세요. 본 앱 이용으로 발생한 위험은 이용자 본인이 부담합니다.</p>
+    <p><b>【촬영 대상】</b> 촬영할 권리가 있는 내용만 촬영하고, 사진 번역을 이용해 타인의 사생활·영업 비밀·저작권을 침해하지 마세요. 이미지는 기기를 벗어나지 않아 본 앱은 촬영 내용을 알 수 없지만, 촬영 대상과 결과 사용에 대한 책임은 이용자에게 있습니다.</p>
+    <p><b>【호환 기기】</b> 본 앱은 일부 arm64 안드로이드 기기만 지원하며, 인식 품질은 마이크·카메라·환경·발화 음량의 영향을 받아 모든 상황에서 사용 가능함을 보증하지 않습니다.</p>
+    <p><b>【결제 및 일시 구매】</b> 이 앱은 일회성 구매 상품을 제공합니다. 구매 범위는 구매 시점에 해당 버전에 이미 있는 기능과 언어이며, 앱 내 구매 팝업에 항목별로 안내합니다. 이후 버전에 추가되는 기능·언어·기타 유료 항목은 별도 상품이므로 이전 구매에 포함되지 않습니다. 잠금 해제된 내용은 구매한 버전에서 계속 사용할 수 있습니다. 환불은 Google Play 환불 정책에 따릅니다.</p>
+    <p><b>【약관 변경】</b> 버전 업데이트 시 본 약관을 변경할 수 있으며, 계속 사용하면 변경된 약관에 동의한 것으로 봅니다.</p>
+    <p><b>【지적 재산권】</b> 본 앱과 내장 모델, 인터페이스 디자인의 권리는 각 권리자에게 있으며, 모델은 각자의 오픈소스 라이선스(「오픈소스 라이선스」 참조)에 따라 배포됩니다.</p>
+  </div>
+  <!-- END body:agreement -->
+
+  <!-- BEGIN title:license -->
+  <h2 data-lang="zh">三、开源许可</h2>
+  <h2 data-lang="en">3. Open-source licenses</h2>
+  <h2 data-lang="ja">三、オープンソースライセンス</h2>
+  <h2 data-lang="ko">3. 오픈소스 라이선스</h2>
+  <!-- END title:license -->
+  <!-- BEGIN body:license -->
+  <div data-lang="zh">
+    <p>本应用使用了以下开源组件，谨此致谢：</p>
+    <ul>
+      <li>SenseVoice-Small（语音识别）— iic/SenseVoiceSmall 权重依 FunASR 模型开源许可协议 v1.1、FunASR 代码 MIT 许可证</li>
+      <li>Silero VAD v6.3（语音活动检测）— Silero Team，MIT 许可证</li>
+      <li>Qwen3（翻译大模型）— Alibaba Qwen，Apache-2.0 许可证</li>
+      <li>llama.cpp / llama-server（本地推理引擎）— ggml-org，MIT 许可证</li>
+      <li>sherpa-onnx（ASR 运行时）— k2-fsa，Apache-2.0 许可证</li>
+      <li>ONNX Runtime（模型推理运行时）— Microsoft，MIT 许可证</li>
+      <li>AndroidX / Material Components — Google，Apache-2.0 许可证</li>
+      <li>ML Kit 文字识别（内置端侧 OCR）— Google，Apache-2.0 许可证</li>
+      <li>CameraX（相机取景）— Google，Apache-2.0 许可证</li>
+      <li>Google Play 资产分发（仅商店版本使用，用于首次运行时下发模型）— Google，Apache-2.0 许可证</li>
+    </ul>
+    <p>完整许可证文本随应用 assets/licenses/ 目录分发。</p>
+  </div>
+  <div data-lang="en">
+    <p>This app uses the following open-source components, with thanks:</p>
+    <ul>
+      <li>SenseVoice-Small (speech recognition) — iic/SenseVoiceSmall weights under the FunASR Model Open Source License v1.1, FunASR code MIT</li>
+      <li>Silero VAD v6.3 (voice activity detection) — Silero Team, MIT license</li>
+      <li>Qwen3 (translation LLM) — Alibaba Qwen, Apache-2.0 license</li>
+      <li>llama.cpp / llama-server (local inference engine) — ggml-org, MIT license</li>
+      <li>sherpa-onnx (ASR runtime) — k2-fsa, Apache-2.0 license</li>
+      <li>ONNX Runtime (model inference runtime) — Microsoft, MIT license</li>
+      <li>AndroidX / Material Components — Google, Apache-2.0 license</li>
+      <li>ML Kit Text Recognition (bundled on-device OCR) — Google, Apache-2.0 license</li>
+      <li>CameraX (camera capture) — Google, Apache-2.0 license</li>
+      <li>Google Play Asset Delivery (store builds only, used to deliver the models on first run) — Google, Apache-2.0 license</li>
+    </ul>
+    <p>Full license texts ship in the assets/licenses/ directory of the app.</p>
+  </div>
+  <div data-lang="ja">
+    <p>本アプリは以下のオープンソースコンポーネントを使用しています。感謝いたします：</p>
+    <ul>
+      <li>SenseVoice-Small（音声認識）— iic/SenseVoiceSmall の重みは FunASR モデル オープンソースライセンス v1.1、FunASR のコードは MIT ライセンス</li>
+      <li>Silero VAD v6.3（音声活動検出）— Silero Team、MIT ライセンス</li>
+      <li>Qwen3（翻訳大規模モデル）— Alibaba Qwen、Apache-2.0 ライセンス</li>
+      <li>llama.cpp / llama-server（ローカル推論エンジン）— ggml-org、MIT ライセンス</li>
+      <li>sherpa-onnx（ASR ランタイム）— k2-fsa、Apache-2.0 ライセンス</li>
+      <li>ONNX Runtime（モデル推論ランタイム）— Microsoft、MIT ライセンス</li>
+      <li>AndroidX / Material Components — Google、Apache-2.0 ライセンス</li>
+      <li>ML Kit 文字認識（同梱オンデバイス OCR）— Google、Apache-2.0 ライセンス</li>
+      <li>CameraX（カメラ撮影）— Google、Apache-2.0 ライセンス</li>
+      <li>Google Play アセット配信（ストア版のみ、初回起動時にモデルを配信）— Google、Apache-2.0 ライセンス</li>
+    </ul>
+    <p>完全なライセンス文書はアプリの assets/licenses/ ディレクトリに同梱されています。</p>
+  </div>
+  <div data-lang="ko">
+    <p>본 앱은 다음 오픈소스 구성요소를 사용했습니다. 감사드립니다:</p>
+    <ul>
+      <li>SenseVoice-Small(음성 인식) — 가중치 iic/SenseVoiceSmall는 FunASR 모델 오픈소스 라이선스 v1.1, FunASR 코드는 MIT 라이선스</li>
+      <li>Silero VAD v6.3(음성 활동 감지) — Silero Team, MIT 라이선스</li>
+      <li>Qwen3(번역 대규모 모델) — Alibaba Qwen, Apache-2.0 라이선스</li>
+      <li>llama.cpp / llama-server(로컬 추론 엔진) — ggml-org, MIT 라이선스</li>
+      <li>sherpa-onnx(ASR 런타임) — k2-fsa, Apache-2.0 라이선스</li>
+      <li>ONNX Runtime(모델 추론 런타임) — Microsoft, MIT 라이선스</li>
+      <li>AndroidX / Material Components — Google, Apache-2.0 라이선스</li>
+      <li>ML Kit 문자 인식(내장 기기 내 OCR) — Google, Apache-2.0 라이선스</li>
+      <li>CameraX(카메라 촬영) — Google, Apache-2.0 라이선스</li>
+      <li>Google Play 에셋 전달(스토어 버전 전용, 첫 실행 시 모델 전달) — Google, Apache-2.0 라이선스</li>
+    </ul>
+    <p>전체 라이선스 전문은 앱의 assets/licenses/ 폴더에 포함되어 있습니다.</p>
+  </div>
+  <!-- END body:license -->
 </main>
 <script>
   document.querySelectorAll('.lang button').forEach(function (b) {
