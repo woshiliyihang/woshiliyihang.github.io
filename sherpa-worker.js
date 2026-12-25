@@ -16,7 +16,6 @@ const origFetch = self.fetch.bind(self);
 const MODEL_PARTS = {
   '/sherpa/sherpa-onnx-wasm-main-vad-asr.data': {
     total: 240193589,
-    sizes: [48038718, 48038718, 48038718, 48038718, 48038717],
     parts: [
       '/model-parts/sherpa-onnx-wasm-main-vad-asr.data.0',
       '/model-parts/sherpa-onnx-wasm-main-vad-asr.data.1',
@@ -30,10 +29,10 @@ const MODEL_PARTS = {
 function fetchModelParts(meta) {
   return origFetch(meta.parts[0])
     .then((first) => {
-      const len = Number(first.headers.get('content-length'));
       const type = first.headers.get('content-type') || '';
-      // 先校验第 0 片，避免把开发服务器 SPA 回退的 index.html 误当成分片
-      if (!first.ok || len !== meta.sizes[0] || /text\/html/i.test(type)) {
+      // 校验第 0 片，避免把开发服务器 SPA 回退的 index.html 误当成分片；
+      // 注意 Pages 会 gzip 压缩，Content-Length 不等于解压后大小，故按解压字节数校验
+      if (!first.ok || first.status === 206 || /text\/html/i.test(type)) {
         if (first.body) first.body.cancel().catch(() => {});
         return null;
       }
@@ -41,6 +40,7 @@ function fetchModelParts(meta) {
         async start(controller) {
           try {
             let resp = first;
+            let received = 0;
             for (let i = 0; i < meta.parts.length; i++) {
               if (i > 0) {
                 resp = await origFetch(meta.parts[i]);
@@ -50,9 +50,11 @@ function fetchModelParts(meta) {
               for (;;) {
                 const { done, value } = await reader.read();
                 if (done) break;
+                received += value.length;
                 controller.enqueue(value);
               }
             }
+            if (received !== meta.total) throw new Error(`模型分片大小不符：${received}/${meta.total}`);
             controller.close();
           } catch (e) {
             controller.error(e);
